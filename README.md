@@ -2,6 +2,14 @@
 
 A full-stack operational analytics dashboard designed for an operations lead who has 10 minutes each morning to review 30 days of service telemetry across 8 platform services. It reads directly from the root `service-usage.json` dataset, cleans real-world data anomalies transparently without fabricating values, and turns raw metrics into actionable operational signals.
 
+## Live Deployment
+
+- **Frontend (Vercel)**: https://frontend-neon-iota-43.vercel.app
+- **Backend API (Render)**: https://service-usage-dashboard-api-lwi9.onrender.com
+- **API Health Check**: https://service-usage-dashboard-api-lwi9.onrender.com/api/health
+
+*(Note: The Render free tier sleeps after inactivity; the initial API request may take ~30 seconds to wake up.)*
+
 ---
 
 ## Features
@@ -120,7 +128,7 @@ npm run build
 ### 1. Deploy Backend on Render
 - **Service Type**: Web Service (connect `darshakj07/service-usage-dashboard`, branch `main`)
 - **Root Directory**: *(leave blank / repository root so `service-usage.json` and root workspaces are accessible)*
-- **Build Command**: `npm install`
+- **Build Command**: `npm install --workspace=backend`
 - **Start Command**: `npm start`
 - **Health Check Path**: `/api/health`
 - **Environment Variables**:
