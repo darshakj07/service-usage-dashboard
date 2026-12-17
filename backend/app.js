@@ -2,11 +2,45 @@ import cors from 'cors';
 import express from 'express';
 import apiRoutes from './routes/apiRoutes.js';
 
+function buildCorsOptions() {
+  const rawOrigin = (process.env.CORS_ORIGIN || '').trim();
+  if (!rawOrigin || rawOrigin === '*') {
+    return { origin: '*' };
+  }
+
+  const allowedOrigins = rawOrigin
+    .split(',')
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
+
+  return {
+    origin(origin, callback) {
+      // Allow non-browser requests (health checks, curl, Supertest)
+      if (!origin) {
+        return callback(null, true);
+      }
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalized)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`Origin ${origin} is not allowed by CORS.`));
+    },
+  };
+}
+
 export function createApp() {
   const app = express();
 
-  app.use(cors());
+  app.use(cors(buildCorsOptions()));
   app.use(express.json());
+
+  app.get('/', (req, res) => {
+    res.status(200).json({
+      status: 'ok',
+      service: 'service-usage-dashboard-api',
+      endpoints: ['/api/health', '/api/services', '/api/usage'],
+    });
+  });
 
   app.use('/api', apiRoutes);
 

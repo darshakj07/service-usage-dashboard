@@ -115,6 +115,30 @@ npm run build
 
 ---
 
+## Deployment (Render Backend + Vercel Frontend)
+
+### 1. Deploy Backend on Render
+- **Service Type**: Web Service (connect `darshakj07/service-usage-dashboard`, branch `main`)
+- **Root Directory**: *(leave blank / repository root so `service-usage.json` and root workspaces are accessible)*
+- **Build Command**: `npm install`
+- **Start Command**: `npm start`
+- **Health Check Path**: `/api/health`
+- **Environment Variables**:
+  - `NODE_ENV=production`
+  - `CORS_ORIGIN=*` *(after Vercel is live, update to your exact Vercel URL, e.g. `https://service-usage-dashboard.vercel.app`)*
+  - *(Do not set `PORT` manually; Render injects it automatically.)*
+
+### 2. Deploy Frontend on Vercel
+- **Import Repository**: `darshakj07/service-usage-dashboard` (branch `main`)
+- **Root Directory**: `frontend`
+- **Framework Preset**: `Vite`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variables**:
+  - `VITE_API_BASE_URL=https://<your-render-service>.onrender.com` *(no trailing slash)*
+
+---
+
 ## API Documentation
 
 ### `GET /api/health`

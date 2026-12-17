@@ -1,4 +1,9 @@
-const API_BASE = '/api';
+const normalizedRoot = (import.meta.env.VITE_API_BASE_URL || '')
+  .trim()
+  .replace(/\/+$/, '')
+  .replace(/\/api$/, '');
+
+const API_BASE = normalizedRoot ? `${normalizedRoot}/api` : '/api';
 
 async function parseResponse(response) {
   const contentType = response.headers.get('content-type') || '';
